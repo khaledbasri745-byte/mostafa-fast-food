@@ -1,896 +1,1330 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Khaled Basri | Software Developer & Accountant</title>
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;900&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
-        :root {
-            --primary: #6366f1;
-            --primary-light: #818cf8;
-            --primary-glow: rgba(99, 102, 241, 0.35);
-            --accent: #10b981;
-            --accent-glow: rgba(16, 185, 129, 0.25);
-            --bg-dark: #030712;
-            --bg-card: rgba(15, 23, 42, 0.7);
-            --bg-card-hover: rgba(30, 41, 59, 0.9);
-            --text-main: #f8fafc;
-            --text-muted: #94a3b8;
-            --border: rgba(255, 255, 255, 0.08);
-            --border-hover: rgba(99, 102, 241, 0.5);
-            --transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Cairo', sans-serif;
-            scroll-behavior: smooth;
-        }
-
-        body {
-            background-color: var(--bg-dark);
-            color: var(--text-main);
-            overflow-x: hidden;
-            position: relative;
-            line-height: 1.7;
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            width: 100%;
-        }
-
-        /* شبكة خلفية هندسية خفيفة تزيد من الطابع التقني */
-        body::before {
-            content: '';
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background-image: radial-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-            background-size: 32px 32px;
-            z-index: -2;
-            pointer-events: none;
-        }
-
-        /* Ambient Dynamic Background Glows */
-        .bg-glow {
-            position: fixed;
-            width: 600px;
-            height: 600px;
-            background: var(--primary-glow);
-            filter: blur(180px);
-            border-radius: 50%;
-            z-index: -1;
-            pointer-events: none;
-            opacity: 0.35;
-            animation: pulseGlow 10s ease-in-out infinite alternate;
-        }
-        @keyframes pulseGlow {
-            0% { transform: scale(1); opacity: 0.3; }
-            100% { transform: scale(1.15); opacity: 0.45; }
-        }
-        .glow-1 { top: 2%; left: 50%; transform: translateX(-50%); }
-        .glow-2 { top: 40%; left: -10%; background: rgba(16, 185, 129, 0.1); }
-        .glow-3 { bottom: 5%; right: -10%; background: rgba(99, 102, 241, 0.12); }
-
-        /* General Wrapper for Perfect Centering */
-        .page-wrapper {
-            width: 100%;
-            max-width: 950px;
-            margin: 0 auto;
-            padding: 0 16px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-        }
-
-        /* شريط التنقل المتطور العائم */
-        header.toolbar-floating {
-            width: 100%;
-            max-width: 918px;
-            margin: 20px auto 0;
-            padding: 14px 26px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            border: 1px solid var(--border);
-            backdrop-filter: blur(24px);
-            -webkit-backdrop-filter: blur(24px);
-            position: sticky;
-            top: 16px;
-            z-index: 1000;
-            background: rgba(11, 17, 32, 0.85);
-            border-radius: 18px;
-            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.1);
-        }
-
-        .logo {
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            font-size: 1.4rem;
-            font-weight: 800;
-            color: var(--text-main);
-            letter-spacing: -0.5px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .logo i {
-            color: var(--primary);
-            font-size: 1.2rem;
-            filter: drop-shadow(0 0 8px var(--primary-glow));
-        }
-
-        .logo span {
-            color: var(--primary-light);
-        }
-
-        .toolbar-actions {
-            display: flex;
-            gap: 10px;
-            align-items: center;
-        }
-
-        .toolbar-btn {
-            color: var(--text-muted);
-            text-decoration: none;
-            font-weight: 600;
-            font-size: 0.85rem;
-            transition: var(--transition);
-            padding: 9px 16px;
-            border-radius: 12px;
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            background: rgba(255, 255, 255, 0.02);
-            border: 1px solid var(--border);
-        }
-
-        .toolbar-btn:hover, .toolbar-btn.active {
-            color: var(--text-main);
-            background: rgba(99, 102, 241, 0.15);
-            border-color: var(--border-hover);
-        }
-
-        .toolbar-btn.primary-action {
-            background: linear-gradient(135deg, var(--primary), #4f46e5);
-            color: white;
-            border: none;
-            box-shadow: 0 4px 20px var(--primary-glow);
-        }
-
-        .toolbar-btn.primary-action:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 25px rgba(99, 102, 241, 0.6);
-        }
-
-        /* Main Content Centered Wrapper */
-        main {
-            width: 100%;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            padding: 35px 0;
-            text-align: center;
-        }
-
-        /* Hero Section */
-        .hero {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            text-align: center;
-            width: 100%;
-            position: relative;
-            margin-top: 15px;
-        }
-
-        .profile-img-container {
-            position: relative;
-            width: 145px;
-            height: 145px;
-            margin-bottom: 22px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-        }
-
-        .profile-img-container::after {
-            content: '';
-            position: absolute;
-            inset: -5px;
-            border-radius: 50%;
-            background: linear-gradient(135deg, var(--primary), var(--accent), var(--primary-light));
-            z-index: -1;
-            animation: rotateGlow 6s linear infinite;
-        }
-
-        @keyframes rotateGlow {
-            0% { filter: hue-rotate(0deg); }
-            100% { filter: hue-rotate(360deg); }
-        }
-
-        .profile-img {
-            width: 100%;
-            height: 100%;
-            border-radius: 50%;
-            object-fit: cover;
-            border: 4px solid var(--bg-dark);
-            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
-        }
-
-        .badge {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            background: rgba(99, 102, 241, 0.12);
-            color: var(--primary-light);
-            padding: 7px 20px;
-            border-radius: 50px;
-            font-size: 0.82rem;
-            font-weight: 700;
-            margin-bottom: 20px;
-            border: 1px solid rgba(99, 102, 241, 0.25);
-            box-shadow: 0 4px 20px rgba(99, 102, 241, 0.15);
-        }
-
-        .hero h1 {
-            font-size: 2.5rem;
-            font-weight: 900;
-            margin-bottom: 16px;
-            line-height: 1.25;
-            letter-spacing: -0.5px;
-        }
-
-        .hero h1 span {
-            background: linear-gradient(135deg, var(--primary-light), var(--accent));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            filter: drop-shadow(0 2px 10px rgba(99, 102, 241, 0.2));
-        }
-
-        .hero p {
-            color: var(--text-muted);
-            font-size: 1.02rem;
-            max-width: 700px;
-            margin: 0 auto 32px;
-        }
-
-        .cta-btn {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 12px;
-            background: linear-gradient(135deg, var(--primary), #4f46e5);
-            color: white;
-            padding: 15px 32px;
-            border-radius: 16px;
-            font-size: 0.95rem;
-            font-weight: 700;
-            text-decoration: none;
-            box-shadow: 0 10px 30px var(--primary-glow);
-            transition: var(--transition);
-            border: none;
-            cursor: pointer;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .cta-btn::after {
-            content: '';
-            position: absolute;
-            top: 0; right: 0; bottom: 0; left: 0;
-            background: linear-gradient(rgba(255,255,255,0.15), transparent);
-            opacity: 0;
-            transition: opacity 0.3s ease;
-        }
-
-        .cta-btn:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 15px 35px rgba(99, 102, 241, 0.55);
-        }
-
-        .cta-btn:hover::after {
-            opacity: 1;
-        }
-
-        /* Section Titles */
-        .section-title {
-            font-size: 1.6rem;
-            font-weight: 900;
-            margin: 45px 0 24px;
-            color: var(--text-main);
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            justify-content: center;
-        }
-
-        .section-title i {
-            color: var(--primary-light);
-            font-size: 1.4rem;
-        }
-
-        /* Profile Cards Grid */
-        .cards-grid {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 22px;
-            width: 100%;
-        }
-
-        @media (min-width: 768px) {
-            .cards-grid {
-                grid-template-columns: repeat(3, 1fr);
-            }
-        }
-
-        .profile-card {
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            padding: 32px 24px;
-            border-radius: 22px;
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            transition: var(--transition);
-            text-align: center;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            width: 100%;
-            position: relative;
-            overflow: hidden;
-            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.3);
-        }
-
-        .profile-card::before {
-            content: '';
-            position: absolute;
-            top: 0; left: 0; width: 100%; height: 2px;
-            background: linear-gradient(90deg, transparent, var(--primary-light), transparent);
-            opacity: 0;
-            transition: opacity 0.4s ease;
-        }
-
-        .profile-card:hover {
-            border-color: var(--border-hover);
-            transform: translateY(-6px);
-            background: var(--bg-card-hover);
-            box-shadow: 0 20px 40px rgba(99, 102, 241, 0.2);
-        }
-
-        .profile-card:hover::before {
-            opacity: 1;
-        }
-
-        .icon-box {
-            width: 60px;
-            height: 60px;
-            border-radius: 18px;
-            background: rgba(99, 102, 241, 0.12);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin-bottom: 20px;
-            border: 1px solid rgba(99, 102, 241, 0.25);
-            transition: var(--transition);
-        }
-
-        .profile-card:hover .icon-box {
-            background: rgba(99, 102, 241, 0.22);
-            transform: scale(1.05);
-        }
-
-        .profile-card i {
-            font-size: 1.5rem;
-            color: var(--primary-light);
-        }
-
-        .profile-card h3 {
-            font-size: 1.2rem;
-            margin-bottom: 12px;
-            font-weight: 700;
-            color: var(--text-main);
-        }
-
-        .profile-card p {
-            color: var(--text-muted);
-            font-size: 0.9rem;
-            line-height: 1.7;
-        }
-
-        /* Accounts & Communication Section */
-        .accounts-container {
-            width: 100%;
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            border-radius: 22px;
-            padding: 32px;
-            margin-top: 35px;
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.35);
-            text-align: center;
-        }
-
-        .accounts-grid {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 16px;
-            margin-top: 20px;
-        }
-
-        @media (min-width: 768px) {
-            .accounts-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
-        }
-
-        .account-card {
-            display: flex;
-            align-items: center;
-            gap: 16px;
-            padding: 18px 22px;
-            background: rgba(11, 15, 25, 0.75);
-            border: 1px solid var(--border);
-            border-radius: 16px;
-            text-decoration: none;
-            color: var(--text-main);
-            transition: var(--transition);
-            position: relative;
-        }
-
-        .account-card:hover {
-            border-color: var(--border-hover);
-            background: rgba(20, 29, 48, 0.9);
-            transform: translateY(-4px);
-            box-shadow: 0 10px 25px rgba(99, 102, 241, 0.2);
-        }
-
-        .account-icon {
-            width: 50px;
-            height: 50px;
-            border-radius: 14px;
-            background: rgba(99, 102, 241, 0.1);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--primary-light);
-            font-size: 1.4rem;
-            flex-shrink: 0;
-            border: 1px solid rgba(99, 102, 241, 0.2);
-            transition: var(--transition);
-        }
-
-        .account-card:hover .account-icon {
-            transform: scale(1.08);
-        }
-
-        .account-info {
-            text-align: right;
-            overflow: hidden;
-            width: 100%;
-        }
-
-        .account-info h4 {
-            font-size: 0.98rem;
-            font-weight: 700;
-            margin-bottom: 4px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .account-info h4 .badge-id {
-            font-size: 0.72rem;
-            background: rgba(99, 102, 241, 0.18);
-            color: var(--primary-light);
-            padding: 3px 9px;
-            border-radius: 6px;
-            font-weight: 600;
-        }
-
-        .account-info span {
-            font-size: 0.86rem;
-            color: var(--text-muted);
-            display: block;
-            direction: ltr;
-            text-align: right;
-            font-weight: 600;
-        }
-
-        /* Skills Tags Section */
-        .skills-container {
-            width: 100%;
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            border-radius: 22px;
-            padding: 32px;
-            margin-top: 35px;
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.35);
-        }
-
-        .skills-grid {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 12px;
-            justify-content: center;
-            margin-top: 18px;
-        }
-
-        .skill-tag {
-            background: rgba(99, 102, 241, 0.08);
-            border: 1px solid rgba(99, 102, 241, 0.22);
-            color: var(--primary-light);
-            padding: 9px 18px;
-            border-radius: 14px;
-            font-size: 0.88rem;
-            font-weight: 600;
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            transition: var(--transition);
-        }
-
-        .skill-tag:hover {
-            background: rgba(99, 102, 241, 0.2);
-            border-color: var(--border-hover);
-            transform: translateY(-3px);
-            box-shadow: 0 6px 20px rgba(99, 102, 241, 0.2);
-        }
-
-        /* Services Highlight Section */
-        .services-highlight {
-            width: 100%;
-            background: rgba(15, 23, 42, 0.75);
-            border: 1px solid var(--border);
-            border-radius: 24px;
-            padding: 40px 24px;
-            margin-top: 35px;
-            text-align: center;
-            backdrop-filter: blur(18px);
-            -webkit-backdrop-filter: blur(18px);
-            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.4);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-        }
-
-        .services-grid {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 22px;
-            margin-bottom: 30px;
-            width: 100%;
-        }
-
-        @media (min-width: 768px) {
-            .services-grid {
-                grid-template-columns: repeat(3, 1fr);
-            }
-        }
-
-        .service-box {
-            background: rgba(11, 15, 25, 0.8);
-            border: 1px solid var(--border);
-            padding: 32px 22px;
-            border-radius: 20px;
-            transition: var(--transition);
-            position: relative;
-            overflow: hidden;
-            text-align: center;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            width: 100%;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
-        }
-
-        .service-box:hover {
-            transform: translateY(-6px);
-            border-color: var(--border-hover);
-            background: rgba(20, 29, 48, 0.95);
-            box-shadow: 0 15px 35px rgba(99, 102, 241, 0.2);
-        }
-
-        .service-box.free-service {
-            border-color: rgba(16, 185, 129, 0.4);
-            background: linear-gradient(145deg, rgba(16, 185, 129, 0.08), rgba(11, 15, 25, 0.9));
-        }
-
-        .service-box.free-service::before {
-            content: "مجاني 100%";
-            position: absolute;
-            top: 14px;
-            left: -32px;
-            background: var(--accent);
-            color: white;
-            font-size: 0.6rem;
-            font-weight: 800;
-            padding: 4px 36px;
-            transform: rotate(-45deg);
-            box-shadow: 0 2px 8px rgba(0,0,0,0.4);
-        }
-
-        .service-icon {
-            width: 55px;
-            height: 55px;
-            border-radius: 16px;
-            background: rgba(99, 102, 241, 0.12);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin-bottom: 18px;
-            border: 1px solid rgba(99, 102, 241, 0.25);
-            transition: var(--transition);
-        }
-
-        .service-box:hover .service-icon {
-            transform: scale(1.08);
-        }
-
-        .service-box.free-service .service-icon {
-            background: rgba(16, 185, 129, 0.12);
-            border-color: rgba(16, 185, 129, 0.35);
-        }
-
-        .service-box.free-service .service-icon i {
-            color: var(--accent);
-        }
-
-        .service-icon i {
-            font-size: 1.35rem;
-            color: var(--primary-light);
-        }
-
-        .service-box h4 {
-            font-size: 1.15rem;
-            margin-bottom: 12px;
-            font-weight: 700;
-        }
-
-        .service-box p {
-            color: var(--text-muted);
-            font-size: 0.9rem;
-            line-height: 1.7;
-            margin-bottom: 22px;
-        }
-
-        .price-badge {
-            display: inline-block;
-            font-size: 0.78rem;
-            font-weight: 700;
-            padding: 7px 16px;
-            border-radius: 10px;
-            background: rgba(255, 255, 255, 0.04);
-            color: var(--text-main);
-            margin-top: auto;
-            border: 1px solid rgba(255, 255, 255, 0.08);
-        }
-
-        .service-box.free-service .price-badge {
-            background: rgba(16, 185, 129, 0.15);
-            color: var(--accent);
-            border-color: rgba(16, 185, 129, 0.3);
-        }
-
-        .center-action {
-            display: flex;
-            justify-content: center;
-            width: 100%;
-            margin-top: 15px;
-        }
-
-        /* Footer */
-        footer {
-            width: 100%;
-            text-align: center;
-            padding: 30px 0;
-            border-top: 1px solid var(--border);
-            color: var(--text-muted);
-            font-size: 0.85rem;
-            background: rgba(3, 7, 18, 0.95);
-            margin-top: 50px;
-            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03);
-        }
-
-        @media (max-width: 768px) {
-            .hero h1 { font-size: 2rem; }
-            header.toolbar-floating { padding: 10px 16px; margin: 12px 12px 0; }
-            .toolbar-btn span { display: none; }
-            .toolbar-btn { padding: 8px 10px; }
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mostafa Fast Food | الماكلة السخونة والبنة الأصيلة</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    :root {
+      --primary: #ff5722;
+      --primary-soft: rgba(255, 87, 34, 0.16);
+      --gold: #ffb300;
+      --gold-soft: rgba(255, 179, 0, 0.15);
+      --bg-dark: #0d0d10;
+      --card-bg: #17171c;
+      --card-border: #2a2a33;
+      --text-main: #ffffff;
+      --text-muted: #a8a8b5;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Cairo', sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      background-image:
+        radial-gradient(circle at top right, rgba(255, 87, 34, 0.14), transparent 38%),
+        radial-gradient(circle at bottom left, rgba(255, 179, 0, 0.1), transparent 40%),
+        linear-gradient(rgba(13, 13, 16, 0.92), rgba(13, 13, 16, 0.96)),
+        url('https://images.unsplash.com/photo-1561758033-d89a9ad46330?auto=format&fit=crop&w=1600&q=80');
+      background-attachment: fixed;
+      background-size: cover;
+      background-position: center;
+      color: var(--text-main);
+      overflow-x: hidden;
+      padding-bottom: 76px;
+    }
+
+    /* Scroll Progress Bar */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      right: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary), var(--gold));
+      z-index: 3000;
+      transition: width 0.1s linear;
+    }
+
+    /* Compact Centered Hero */
+    .hero {
+      max-width: 980px;
+      margin: 12px auto 8px;
+      padding: 16px 14px 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 6px;
+      background: rgba(23, 23, 28, 0.82);
+      border: 1px solid rgba(255, 179, 0, 0.25);
+      border-radius: 20px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.42);
+      animation: fadeDown 0.5s ease both;
+      position: relative;
+      z-index: 1200;
+    }
+
+    .hero-logo {
+      width: 92px;
+      height: 92px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--gold);
+      box-shadow: 0 0 24px rgba(255, 87, 34, 0.45);
+      background: #222;
+      display: block;
+    }
+
+    .hero-copy .welcome-line {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #e9e9f2;
+      line-height: 1.2;
+    }
+
+    .hero-copy h2 {
+      font-size: 1.55rem;
+      font-weight: 900;
+      color: var(--gold);
+      line-height: 1.15;
+      margin-bottom: 3px;
+    }
+
+    .hero-copy p {
+      color: #c8c8d6;
+      font-size: 0.78rem;
+      line-height: 1.5;
+      max-width: 520px;
+      margin: 0 auto;
+    }
+
+    .search-wrapper {
+      width: 100%;
+      max-width: 390px;
+      position: relative;
+      margin-top: 4px;
+      z-index: 1500;
+    }
+
+    .search-wrapper i {
+      position: absolute;
+      right: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--gold);
+      font-size: 0.82rem;
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 8px 36px 8px 32px;
+      border-radius: 26px;
+      border: 1px solid rgba(255, 179, 0, 0.38);
+      background: #121216;
+      color: #fff;
+      font-size: 0.82rem;
+      outline: none;
+      transition: 0.25s;
+    }
+
+    .search-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(255, 87, 34, 0.2);
+    }
+
+    .search-clear {
+      position: absolute;
+      left: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 0.85rem;
+      display: none;
+      padding: 2px 5px;
+    }
+
+    .search-clear.visible {
+      display: block;
+    }
+
+    /* Quick Search Dropdown */
+    .search-dropdown {
+      position: absolute;
+      top: calc(100% + 6px);
+      left: 0;
+      right: 0;
+      background: #18181f;
+      border: 1px solid rgba(255, 179, 0, 0.42);
+      border-radius: 16px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.72);
+      max-height: 310px;
+      overflow-y: auto;
+      display: none;
+      text-align: right;
+      z-index: 2500;
+    }
+
+    .search-dropdown.open {
+      display: block;
+      animation: fadeIn 0.16s ease;
+    }
+
+    .dropdown-header {
+      padding: 7px 12px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--gold);
+      background: rgba(255, 179, 0, 0.08);
+      border-bottom: 1px solid var(--card-border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .typo-chip {
+      border: none;
+      background: var(--primary-soft);
+      color: #ff9e80;
+      border: 1px solid rgba(255, 87, 34, 0.45);
+      border-radius: 10px;
+      padding: 2px 8px;
+      font-size: 0.68rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .dropdown-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 12px;
+      cursor: pointer;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      transition: background 0.15s;
+    }
+
+    .dropdown-item:last-child {
+      border-bottom: none;
+    }
+
+    .dropdown-item:hover {
+      background: rgba(255, 87, 34, 0.14);
+    }
+
+    .dropdown-item img {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      object-fit: cover;
+      flex-shrink: 0;
+      background: #24242d;
+    }
+
+    .dropdown-meta {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .dropdown-title {
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: #fff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .dropdown-sub {
+      font-size: 0.68rem;
+      color: var(--text-muted);
+    }
+
+    .dropdown-price {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--gold);
+      background: var(--gold-soft);
+      padding: 2px 7px;
+      border-radius: 8px;
+      white-space: nowrap;
+    }
+
+    .suggestions-row {
+      padding: 8px 12px 10px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .suggestion-pill {
+      border: 1px solid rgba(255, 179, 0, 0.35);
+      background: #22222b;
+      color: #fff;
+      border-radius: 14px;
+      padding: 3px 9px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .suggestion-pill:hover {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 6px 12px 30px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Section Header */
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 14px 0 12px;
+    }
+
+    .section-header h3 {
+      font-size: 1.12rem;
+      font-weight: 900;
+      color: var(--gold);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      background: var(--card-bg);
+      color: var(--text-muted);
+      border: 1px solid var(--card-border);
+      padding: 5px 11px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.74rem;
+      transition: 0.2s;
+    }
+
+    .tab-btn.active, .tab-btn:hover {
+      background: linear-gradient(135deg, var(--primary), #ff7043);
+      color: #fff;
+      border-color: transparent;
+    }
+
+    /* Compact 2-Column Grid */
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    @media (min-width: 760px) {
+      .menu-grid {
+        grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+        gap: 14px;
+      }
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      opacity: 0;
+      transform: translateY(14px) scale(0.98);
+      transition: opacity 0.4s ease, transform 0.35s ease, border-color 0.2s, box-shadow 0.2s;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.32);
+    }
+
+    .card.visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: var(--gold);
+      box-shadow: 0 10px 22px rgba(255, 87, 34, 0.16);
+    }
+
+    .card-img-wrap {
+      position: relative;
+      height: 118px;
+      overflow: hidden;
+      background: #23232a;
+    }
+
+    @media (min-width: 760px) {
+      .card-img-wrap {
+        height: 145px;
+      }
+    }
+
+    .card-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+
+    .card:hover .card-img-wrap img {
+      transform: scale(1.06);
+    }
+
+    .cat-tag {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      background: rgba(13, 13, 16, 0.85);
+      color: #fff;
+      padding: 2px 7px;
+      border-radius: 14px;
+      font-size: 0.62rem;
+      font-weight: 700;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .card-body {
+      padding: 9px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex-grow: 1;
+    }
+
+    .card-body h4 {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: #fff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .price-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      margin-top: auto;
+      padding-top: 6px;
+      border-top: 1px solid var(--card-border);
+    }
+
+    .price-chip {
+      background: var(--gold-soft);
+      color: var(--gold);
+      border: 1px solid rgba(255, 179, 0, 0.35);
+      padding: 2px 7px;
+      border-radius: 8px;
+      font-size: 0.7rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .price-chip.main {
+      background: var(--primary-soft);
+      color: #ff8a65;
+      border-color: rgba(255, 87, 34, 0.4);
+    }
+
+    .details-hint {
+      font-size: 0.62rem;
+      color: var(--text-muted);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    /* Divider */
+    .divider {
+      display: flex;
+      align-items: center;
+      text-align: center;
+      margin: 28px 0 14px;
+    }
+
+    .divider::before,
+    .divider::after {
+      content: '';
+      flex: 1;
+      border-bottom: 1px solid rgba(255, 179, 0, 0.35);
+    }
+
+    .divider span {
+      padding: 0 12px;
+      color: var(--gold);
+      font-size: 1rem;
+    }
+
+    /* Belkacem Banner */
+    .belkacem-banner {
+      background: linear-gradient(135deg, rgba(255, 87, 34, 0.16), rgba(255, 179, 0, 0.12));
+      border: 1px solid rgba(255, 179, 0, 0.35);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .belkacem-banner h3 {
+      font-size: 1.08rem;
+      color: var(--gold);
+      margin-bottom: 2px;
+    }
+
+    .belkacem-banner p {
+      color: #e2e2eb;
+      font-size: 0.76rem;
+    }
+
+    /* Floating Dock */
+    .floating-dock {
+      position: fixed;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 3500;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 8px;
+      background: rgba(19, 19, 24, 0.92);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 179, 0, 0.35);
+      border-radius: 30px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.6);
+      white-space: nowrap;
+    }
+
+    .dock-btn {
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      padding: 6px 12px;
+      border-radius: 22px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: transform 0.2s;
+    }
+
+    .dock-btn:active {
+      transform: scale(0.95);
+    }
+
+    .dock-btn.mustafa {
+      background: var(--primary-soft);
+      color: #ff8a65;
+      border: 1px solid rgba(255, 87, 34, 0.45);
+    }
+
+    .dock-btn.qacem {
+      background: var(--gold-soft);
+      color: var(--gold);
+      border: 1px solid rgba(255, 179, 0, 0.45);
+    }
+
+    .dock-btn.info {
+      background: linear-gradient(135deg, var(--primary), #ff7043);
+      color: #fff;
+      padding: 6px 10px;
+    }
+
+    /* Modal Popup */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.78);
+      backdrop-filter: blur(6px);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+      z-index: 4000;
+    }
+
+    .modal-backdrop.active {
+      display: flex;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 440px;
+      background: #19191f;
+      border: 1px solid rgba(255, 179, 0, 0.4);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+      animation: popUp 0.25s cubic-bezier(0.2, 0.9, 0.3, 1.1);
+    }
+
+    .modal-img-box {
+      position: relative;
+      height: 210px;
+      background: #111;
+    }
+
+    .modal-img-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(13, 13, 16, 0.85);
+      color: #fff;
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+
+    .modal-body {
+      padding: 16px 18px 18px;
+    }
+
+    .modal-cat {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--gold);
+      background: var(--gold-soft);
+      padding: 2px 10px;
+      border-radius: 20px;
+      margin-bottom: 6px;
+    }
+
+    .modal-body h3 {
+      font-size: 1.3rem;
+      font-weight: 900;
+      margin-bottom: 6px;
+    }
+
+    .modal-body p {
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      line-height: 1.6;
+      margin-bottom: 14px;
+    }
+
+    .corner-info {
+      background: #22222a;
+      border: 1px solid var(--card-border);
+      border-right: 4px solid var(--gold);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+    }
+
+    .corner-info.mustafa {
+      border-right-color: var(--primary);
+    }
+
+    .corner-info strong {
+      display: block;
+      color: var(--gold);
+      margin-bottom: 3px;
+      font-size: 0.9rem;
+    }
+
+    .corner-info.mustafa strong {
+      color: #ff8a65;
+    }
+
+    .modal-prices {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .order-btn {
+      width: 100%;
+      padding: 10px;
+      border-radius: 12px;
+      border: none;
+      background: linear-gradient(135deg, var(--primary), #ff7043);
+      color: #fff;
+      font-size: 0.9rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+    }
+
+    .empty-msg {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 24px;
+      color: var(--text-muted);
+      background: var(--card-bg);
+      border-radius: 14px;
+      border: 1px dashed var(--card-border);
+      font-size: 0.85rem;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      padding: 18px 16px;
+      border-top: 1px solid var(--card-border);
+      background: rgba(10, 10, 13, 0.82);
+    }
+
+    footer a.khbsr-link {
+      color: var(--gold);
+      font-weight: 900;
+      text-decoration: none;
+      letter-spacing: 1px;
+      border-bottom: 1px dashed rgba(255, 179, 0, 0.55);
+      padding-bottom: 1px;
+    }
+
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes popUp {
+      from { opacity: 0; transform: scale(0.92) translateY(12px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+  </style>
 </head>
 <body>
 
-    <div class="bg-glow glow-1"></div>
-    <div class="bg-glow glow-2"></div>
-    <div class="bg-glow glow-3"></div>
+  <div class="scroll-progress" id="scrollProgress"></div>
 
-    <!-- Page Wrapper for Perfect Centering -->
-    <div class="page-wrapper">
-        
-        <!-- شريط التنقل المتطور العائم -->
-        <header class="toolbar-floating">
-            <div class="logo">
-                <i class="fa-solid fa-code-branch"></i> Khaled<span>Basri</span>
-            </div>
-            <div class="toolbar-actions">
-                <a href="#" class="toolbar-btn active">
-                    <i class="fa-solid fa-house"></i>
-                    <span>الرئيسية</span>
-                </a>
-                <a href="https://khaledbasri745-byte.github.io/KHBSR-/" target="_blank" class="toolbar-btn primary-action">
-                    <i class="fa-solid fa-globe"></i>
-                    <span>الموقع الرسمي</span>
-                </a>
-            </div>
-        </header>
+  <!-- Compact Centered Hero -->
+  <section class="hero">
+    <img class="hero-logo"
+         src="https://lh3.googleusercontent.com/d/1fsqJkvTACdrD8GFllo4DefrjhbslnAzW"
+         referrerpolicy="no-referrer"
+         onerror="this.src='https://ui-avatars.com/api/?name=MF&background=ff5722&color=fff&size=240&bold=true'"
+         alt="شعار Mostafa Fast Food">
+    <div class="hero-copy">
+      <div class="welcome-line">مرحبا بيك عند</div>
+      <h2>Mostafa Fast Food</h2>
+      <p>
+        الماكلة السخونة والبنة تاع الصح الماكلة عندنا ماشي غير باش تشبع، الماكلة بنّة ولمة وريحة الدار — <strong>وجبات عند مصطفى</strong> و<strong>لاتاي عند بلقاسم</strong>.
+      </p>
+    </div>
+    <div class="search-wrapper" id="searchWrapper">
+      <i class="fa-solid fa-magnifying-glass"></i>
+      <input
+        type="text"
+        id="searchInput"
+        class="search-input"
+        placeholder="روشارش بالعنوان..."
+        oninput="handleSearchInput()"
+        onfocus="handleSearchFocus()"
+        autocomplete="off"
+      >
+      <button type="button" class="search-clear" id="searchClear" onclick="clearSearch()" aria-label="مسح البحث">&times;</button>
+      <div class="search-dropdown" id="searchDropdown" role="listbox"></div>
+    </div>
+  </section>
 
-        <!-- Main Content -->
-        <main>
-            <!-- Hero Section -->
-            <section class="hero">
-                <div class="profile-img-container">
-                    <img src="https://lh3.googleusercontent.com/d/1sPeYmRH-0vld8scXzy6HtT1qsyXNAiA5" alt="Khaled Basri" class="profile-img">
-                </div>
+  <!-- Main Content -->
+  <main class="container">
 
-                <div class="badge">
-                    <i class="fa-solid fa-laptop-code"></i> Software Developer & Accounting Student
-                </div>
-                <h1>مرحباً، أنا <span>Khaled Basri</span></h1>
-                <p>نحو بيئة رقمية أكثر ذكاءً وكفاءة؛ نبتكر حلولاً برمجية متطورة تدمج دقة الأرقام الحسابية بسلاسة التقنيات الحديثة، لنصنع لك تجربة مستخدم فريدة ترتقي بأعمالك نحو القمة.</p>
-                
-                <a href="https://khaledbasri745-byte.github.io/KHBSR-/" target="_blank" class="cta-btn">
-                    <i class="fa-solid fa-paper-plane"></i> اطلب خدمتك الآن عبر الموقع الرسمي
-                </a>
-            </section>
-
-            <!-- Profile Cards Grid -->
-            <div class="cards-grid" style="margin-top: 35px;">
-                <div class="profile-card">
-                    <div class="icon-box">
-                        <i class="fa-solid fa-fingerprint"></i>
-                    </div>
-                    <h3>التعريف الشخصي</h3>
-                    <p>Khaled Basri (خالد بصري)، من مواليد 07 أفريل 2005 بمدينة المشرية، ولاية النعامة، الجزائر. شغوف بالتقنية والأنظمة الرقمية.</p>
-                </div>
-                <div class="profile-card">
-                    <div class="icon-box">
-                        <i class="fa-solid fa-graduation-cap"></i>
-                    </div>
-                    <h3>المسار الأكاديمي</h3>
-                    <p>طالب سنة 3 ليسانس تخصص محاسبة في جامعة صالحي أحمد بالنعامة.</p>
-                </div>
-                <div class="profile-card">
-                    <div class="icon-box">
-                        <i class="fa-solid fa-terminal"></i>
-                    </div>
-                    <h3>التخصص التقني</h3>
-                    <p>برمجة وتطوير المواقع وتطبيقات الأندرويد، تصميم واجهات مستخدم عصرية وسريعة ومتجاوبة مع مختلف الشاشات والأجهزة.</p>
-                </div>
-            </div>
-
-            <!-- Accounts & Communication Section -->
-            <div class="accounts-container">
-                <h3 style="font-size: 1.25rem; font-weight: 800; color: var(--text-main); display: flex; align-items: center; justify-content: center; gap: 10px;">
-                    <i class="fa-solid fa-address-book" style="color: var(--primary-light);"></i> حسابات التواصل وقنوات الاتصال
-                </h3>
-                <div class="accounts-grid">
-                    <a href="https://www.facebook.com/share/18Bik2XuKg/" target="_blank" class="account-card">
-                        <div class="account-icon" style="color: #1877f2; background: rgba(24, 119, 242, 0.1); border-color: rgba(24, 119, 242, 0.25);">
-                            <i class="fa-brands fa-facebook-f"></i>
-                        </div>
-                        <div class="account-info">
-                            <h4>فيسبوك <span class="badge-id" style="background: rgba(24, 119, 242, 0.18); color: #1877f2;">Facebook</span></h4>
-                            <span>Khaled Basri</span>
-                        </div>
-                    </a>
-
-                    <a href="https://te.me.khaledbasri" target="_blank" class="account-card">
-                        <div class="account-icon" style="color: #229ed9; background: rgba(34, 158, 217, 0.1); border-color: rgba(34, 158, 217, 0.25);">
-                            <i class="fa-brands fa-telegram"></i>
-                        </div>
-                        <div class="account-info">
-                            <h4>تيليغرام <span class="badge-id" style="background: rgba(34, 158, 217, 0.18); color: #229ed9;">Telegram</span></h4>
-                            <span>khaledbasri</span>
-                        </div>
-                    </a>
-
-                    <a href="https://wa.me/qr/JW5SID6E6BGNL1" target="_blank" class="account-card">
-                        <div class="account-icon" style="color: #25d366; background: rgba(37, 211, 102, 0.1); border-color: rgba(37, 211, 102, 0.25);">
-                            <i class="fa-brands fa-whatsapp"></i>
-                        </div>
-                        <div class="account-info">
-                            <h4>واتساب <span class="badge-id" style="background: rgba(37, 211, 102, 0.18); color: #25d366;">WhatsApp</span></h4>
-                            <span>راسلني عبر واتساب</span>
-                        </div>
-                    </a>
-
-                    <a href="mailto:khaled.basri745@gmail.com" class="account-card">
-                        <div class="account-icon" style="color: #ea4335; background: rgba(234, 67, 53, 0.1); border-color: rgba(234, 67, 53, 0.25);">
-                            <i class="fa-solid fa-envelope"></i>
-                        </div>
-                        <div class="account-info">
-                            <h4>البريد الإلكتروني <span class="badge-id" style="background: rgba(234, 67, 53, 0.18); color: #ea4335;">Email</span></h4>
-                            <span>khaled.basri745@gmail.com</span>
-                        </div>
-                    </a>
-                </div>
-            </div>
-
-            <!-- Skills & Tech Stack Section -->
-            <div class="skills-container">
-                <h3 style="font-size: 1.25rem; font-weight: 800; color: var(--text-main); display: flex; align-items: center; justify-content: center; gap: 10px;">
-                    <i class="fa-solid fa-microchip" style="color: var(--primary-light);"></i> الأدوات والتقنيات المستخدمة
-                </h3>
-                <div class="skills-grid">
-                    <span class="skill-tag"><i class="fa-brands fa-html5"></i> HTML5 & CSS3</span>
-                    <span class="skill-tag"><i class="fa-brands fa-js"></i> JavaScript</span>
-                    <span class="skill-tag"><i class="fa-brands fa-java"></i> Java / Android</span>
-                    <span class="skill-tag"><i class="fa-solid fa-mobile-screen"></i> Sketchware</span>
-                    <span class="skill-tag"><i class="fa-solid fa-fire"></i> Firebase</span>
-                    <span class="skill-tag"><i class="fa-brands fa-github"></i> رفع عن طريق GitHub</span>
-                </div>
-            </div>
-
-            <!-- Services Highlight Section -->
-            <div class="services-highlight">
-                <h2 class="section-title" style="margin-top: 0;">
-                    <i class="fa-solid fa-layer-group"></i> خدمات البرمجة وتطوير المواقع
-                </h2>
-                <div class="services-grid">
-                    <div class="service-box free-service">
-                        <div class="service-icon">
-                            <i class="fa-solid fa-mosque"></i>
-                        </div>
-                        <h4>المساجد والجمعيات</h4>
-                        <p>تصميم وبرمجة مواقع إلكترونية متكاملة للتعريف بالأنشطة والخدمات الخيرية ودعم العمل التطوعي.</p>
-                        <span class="price-badge">مجاني بالكامل (مساهمة خيرية)</span>
-                    </div>
-
-                    <div class="service-box">
-                        <div class="service-icon">
-                            <i class="fa-solid fa-bag-shopping"></i>
-                        </div>
-                        <h4>المحلات التجارية</h4>
-                        <p>مواقع وتطبيقات مصغرة لعرض منتجاتك، تسهيل التواصل مع الزبائن، وتنظيم العمليات التجارية بكفاءة.</p>
-                        <span class="price-badge">بسعر رمزي تنافسي</span>
-                    </div>
-
-                    <div class="service-box">
-                        <div class="service-icon">
-                            <i class="fa-solid fa-network-wired"></i>
-                        </div>
-                        <h4>المؤسسات والمراكز</h4>
-                        <p>أنظمة مخصصة وصفحات هبوط احترافية لرفع مستوى حضورك الرقمي وتحسين أداء عملك.</p>
-                        <span class="price-badge">بسعر رمزي تنافسي</span>
-                    </div>
-                </div>
-
-                <div class="center-action">
-                    <a href="https://khaledbasri745-byte.github.io/KHBSR-/" target="_blank" class="cta-btn" style="padding: 13px 26px; font-size: 0.9rem;">
-                        <i class="fa-solid fa-globe"></i> زيارة الموقع الرسمي للمزيد من التفاصيل
-                    </a>
-                </div>
-            </div>
-        </main>
+    <!-- Mostafa Fast Food Section -->
+    <div class="section-header" id="fastfood">
+      <h3><i class="fa-solid fa-utensils"></i> ركن مصطفى — الوجبات</h3>
+      <div class="tabs">
+        <button class="tab-btn active" onclick="filterItems('all', this)">الكل</button>
+        <button class="tab-btn" onclick="filterItems('sandwich', this)">سندويتشات وكران</button>
+        <button class="tab-btn" onclick="filterItems('plates', this)">أطباق</button>
+        <button class="tab-btn" onclick="filterItems('drinks', this)">مشروبات</button>
+      </div>
     </div>
 
-    <!-- Footer -->
-    <footer>
-        <p>&copy; 2026 Khaled Basri. جميع الحقوق محفوظة.</p>
-    </footer>
+    <div class="menu-grid" id="fastfoodGrid"></div>
 
+    <!-- Divider -->
+    <div class="divider">
+      <span><i class="fa-solid fa-mug-hot"></i></span>
+    </div>
+
+    <!-- Belkacem Corner -->
+    <div class="belkacem-banner" id="belkacem">
+      <div>
+        <h3><i class="fa-solid fa-mug-saucer"></i> ركن بلقاسم — لاتاي والقهوة</h3>
+        <p>أتاي منعنع، قهوة، معكرة، مكسرات، ومحاجب لعشية برك.</p>
+      </div>
+      <span class="price-chip main"><i class="fa-solid fa-sparkles"></i> سهرة وبنة</span>
+    </div>
+
+    <div class="menu-grid" id="belkacemGrid"></div>
+
+  </main>
+
+  <!-- Floating Corner Dock -->
+  <div class="floating-dock">
+    <a href="#fastfood" class="dock-btn mustafa"><i class="fa-solid fa-utensils"></i> ركن مصطفى</a>
+    <a href="#belkacem" class="dock-btn qacem"><i class="fa-solid fa-mug-hot"></i> ركن بلقاسم</a>
+    <button class="dock-btn info" onclick="openCornersModal()"><i class="fa-solid fa-circle-info"></i> تفاصيل</button>
+  </div>
+
+  <!-- Dish Modal Popup -->
+  <div class="modal-backdrop" id="dishModal" onclick="closeModalOnBackdrop(event, 'dishModal')">
+    <div class="modal-card">
+      <div class="modal-img-box">
+        <img id="modalImg" src="" alt="">
+        <button class="modal-close" onclick="closeModal('dishModal')" aria-label="إغلاق">&times;</button>
+      </div>
+      <div class="modal-body">
+        <span class="modal-cat" id="modalCat"></span>
+        <h3 id="modalTitle"></h3>
+        <p id="modalDesc"></p>
+        <div class="modal-prices" id="modalPrices"></div>
+        <button class="order-btn" onclick="orderNow()">
+          <i class="fa-solid fa-bag-shopping"></i> اطلب الآن
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Corners Explanation Modal -->
+  <div class="modal-backdrop" id="cornersModal" onclick="closeModalOnBackdrop(event, 'cornersModal')">
+    <div class="modal-card">
+      <div class="modal-body" style="position:relative;">
+        <button class="modal-close" style="position:static;float:left;margin-bottom:8px;" onclick="closeModal('cornersModal')" aria-label="إغلاق">&times;</button>
+        <span class="modal-cat">تقسيم المحل</span>
+        <h3 style="margin-bottom:10px;">وجبات عند مصطفى ولاتاي عند بلقاسم</h3>
+        <div class="corner-info mustafa">
+          <strong>ركن مصطفى (Mostafa Fast Food)</strong>
+          <p style="margin-bottom:0;font-size:0.82rem;">كران (يبدا من 30 دج فسوندويتش و50 دج فطبسي)، شطيطحة، عصبان، معقودة، بيض، سبيسيال، فريت أوملات، حريرة، عدس، لوبيا، لابيري، سلاطة، لورداف، سندويتش، سندويتش كفتة، ليمونات وعصير.</p>
+        </div>
+        <div class="corner-info">
+          <strong>ركن بلقاسم</strong>
+          <p style="margin-bottom:0;font-size:0.82rem;">أتاي منعنع، قهوة، معكرة، مكسرات، ومحاجب سخونة تكون لعشية برك مشي صباح.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>
+      © 2026 <strong>Mostafa Fast Food</strong> — جميع الحقوق محفوظة لـ
+      <a class="khbsr-link" href="https://khaledbasri745-byte.github.io/KHBSR-/" target="_blank" rel="noopener noreferrer">KHBSR</a>
+    </p>
+  </footer>
+
+  <script>
+    const fastfoodItems = [
+      {
+        category: "sandwich",
+        catLabel: "كران",
+        name: "كران (كرانتيكا)",
+        desc: "كران سخون ومجمر من الكوشة مع الكمون والهريسة على كيف كيفك — يبدا من 30 دج فسوندويتش ويبدا من 50 دج فطبسي.",
+        img: "https://upload.wikimedia.org/wikipedia/commons/6/6e/Karantika_Algerian.jpg",
+        shortPrice: "من 30 دج",
+        prices: ["يبدا من 30 دج فسوندويتش", "يبدا من 50 دج فطبسي"]
+      },
+      {
+        category: "plates",
+        catLabel: "تقليدي",
+        name: "شطيطحة",
+        desc: "شطيطحة جزائرية بالدرسّة والثوم والبنة تاع الدار.",
+        img: "https://theodehlicious.com/wp-content/uploads/2024/05/chtitha-djedj-II.jpg",
+        shortPrice: "150 دج",
+        prices: ["150 دج"]
+      },
+      {
+        category: "plates",
+        catLabel: "تقليدي",
+        name: "عصبان",
+        desc: "عصبان تقليدي متبل مليح وبمرقة خاطرة تشهي.",
+        img: "http://img.over-blog.com/600x398/3/72/39/98/Osbane.jpg",
+        shortPrice: "150 دج",
+        prices: ["150 دج"]
+      },
+      {
+        category: "sandwich",
+        catLabel: "مقليات",
+        name: "معقودة",
+        desc: "معقودة مقرمشة من برا وطريّة من الداخل، توالم مع كلش.",
+        img: "https://www.tasteatlas.com/images/dishes/276dadfa31ae46c3a612642dc2b7dbac.jpg",
+        shortPrice: "40 دج",
+        prices: ["40 دج"]
+      },
+      {
+        category: "sandwich",
+        catLabel: "إضافات",
+        name: "بيض",
+        desc: "حبة بيض واجدة وسخونة، تزيدها مع السندويتش.",
+        img: "https://images.unsplash.com/photo-1582722872445-44dc5f7e3c8f?auto=format&fit=crop&w=600&q=80",
+        shortPrice: "30 دج",
+        prices: ["30 دج"]
+      },
+      {
+        category: "sandwich",
+        catLabel: "سبيسيال",
+        name: "سبيسيال",
+        desc: "تخليطة سبيسيال معمّرة بالبنة والصوص تاع الدار.",
+        img: "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=600&q=80",
+        shortPrice: "150 دج",
+        prices: ["150 دج"]
+      },
+      {
+        category: "plates",
+        catLabel: "سريع",
+        name: "فريت أوملات",
+        desc: "بطاطا مقلية مقرمشة مع أوملات بالبيض والفرماج.",
+        img: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Sandwich_frites-omelette.jpg/1280px-Sandwich_frites-omelette.jpg",
+        shortPrice: "200 دج",
+        prices: ["200 دج"]
+      },
+      {
+        category: "plates",
+        catLabel: "شربة",
+        name: "حريرة",
+        desc: "حريرة سخونة وخاطرة، تدفي القلب وريحة القزبر فيها تفتح الشهية.",
+        img: "https://img.cuisineaz.com/660x495/2016/06/28/i22928-harira-algerienne.jpeg",
+        shortPrice: "100 دج",
+        prices: ["100 دج"]
+      },
+      {
+        category: "plates",
+        catLabel: "تقليدي",
+        name: "عدس",
+        desc: "طبق عدس سخون، مغذي وبنين على الطريقة التقليدية.",
+        img: "https://encrypted-tbn0.gstatic.com/licensed-image?q=tbn:ANd9GcQvlshjvf5e-vHqtRFccYDvDx9hr-qd4lM9vePnCAXkFasNS1e53XVpQHGbGT55sXcBncyLtmUf8XwpMWU",
+        shortPrice: "150 دج",
+        prices: ["150 دج"]
+      },
+      {
+        category: "plates",
+        catLabel: "تقليدي",
+        name: "لوبيا",
+        desc: "لوبيا طايبة زبدة بمرقة حمراء خاطرة، مثالية للبرد والجوع.",
+        img: "https://encrypted-tbn1.gstatic.com/licensed-image?q=tbn:ANd9GcS0SXtyHoVqTwjR09gp6WRTQod3VJ6BfuTu8gSEmHv7PmKaEffr_IMl7d4dE1hqMiYQLB7KjE4oCB34jPk",
+        shortPrice: "200 دج",
+        prices: ["200 دج"]
+      },
+      {
+        category: "plates",
+        catLabel: "رئيسي",
+        name: "لابيري",
+        desc: "لابيري ناعمة وكريمية مع صوص بنينة تشبع وتفرح.",
+        img: "https://encrypted-tbn1.gstatic.com/licensed-image?q=tbn:ANd9GcQEaLr4Z2hcPJTSiATi0xs8TrccDlN6Dgo_dNXUEo3D6LIt2v9dX8CnhGK7uQoAqqJcNdS8ogVjWnixn4A",
+        shortPrice: "200 دج",
+        prices: ["200 دج"]
+      },
+      {
+        category: "plates",
+        catLabel: "مقبلات",
+        name: "سلاطة",
+        desc: "سلاطة خضار طازجة ومقرمشة بتتبيلة خفيفة ومنعشة.",
+        img: "https://www.myweekendkitchen.in/wp-content/uploads/2017/08/Raw-vegetable-salad-rainbow-salad-bowl.jpg",
+        shortPrice: "120 دج",
+        prices: ["120 دج"]
+      },
+      {
+        category: "plates",
+        catLabel: "مقبلات",
+        name: "لورداف",
+        desc: "طبق لورداف مشكل بالخضار والبيض والزيتون والمايونيز.",
+        img: "https://recettes.de/images/blogs/cuisine-bonoise-de-zika/hors-d-oeuvre-ou-salade-composee-de-legumes-cuits-et-crus-vinaigrette-mayonnaise-et-thon.640x480.jpg",
+        shortPrice: "150 دج",
+        prices: ["150 دج"]
+      },
+      {
+        category: "sandwich",
+        catLabel: "سندويتش",
+        name: "سندويتش",
+        desc: "سندويتش مشبع بالفريت والسلطة والصلصة اللي تحبها.",
+        img: "https://images.unsplash.com/photo-1553909489-cd47e0907980?auto=format&fit=crop&w=600&q=80",
+        shortPrice: "250 دج",
+        prices: ["250 دج"]
+      },
+      {
+        category: "sandwich",
+        catLabel: "سندويتش",
+        name: "سندويتش كفتة",
+        desc: "كفتة متبلة ومشوية مع الفريت والصوص والخبز الطري.",
+        img: "https://recipecontent.fooby.ch/rezeptbilder/rms_data/29091/3_2_1920_1280.jpeg",
+        shortPrice: "300 دج",
+        prices: ["300 دج"]
+      },
+      {
+        category: "drinks",
+        catLabel: "مشروبات",
+        name: "ليمونات",
+        desc: "ليمونات باردة ومنعشة تهضم بيها الماكلة وتبرد على قلبك.",
+        img: "https://encrypted-tbn2.gstatic.com/licensed-image?q=tbn:ANd9GcTcSM2RAbcxadhW4YLbZjkIwaWxkFlLI3FotMmf1Ket1J_m8TGaXPcMH9kYzUgeasZ7zJssR8Gp6Z4A0l0",
+        shortPrice: "50 دج",
+        prices: ["50 دج"]
+      },
+      {
+        category: "drinks",
+        catLabel: "مشروبات",
+        name: "عصير",
+        desc: "كاس عصير بارد ومنعش بمذاق الفواكه.",
+        img: "https://crossroadshub.org.uk/wp-content/uploads/2021/10/OrangeJuice.jpg",
+        shortPrice: "30 دج",
+        prices: ["30 دج"]
+      }
+    ];
+
+    const belkacemItems = [
+      {
+        catLabel: "لاتاي",
+        name: "أتاي منعنع",
+        desc: "كاس أتاي سخون ومرغي على الطريقة الصحراوية يعدلك المزاج.",
+        img: "https://sissugar.com/en/wp-content/uploads/2021/11/moroccanMintTea.jpg",
+        shortPrice: "50 دج",
+        prices: ["50 دج"]
+      },
+      {
+        catLabel: "قهوة",
+        name: "قهوة",
+        desc: "قهوة سخونة ومعطرة على أصولها عند بلقاسم.",
+        img: "https://homeproeg.com/cdn/shop/files/6da79945-b7bd-4864-8682-123caa0196ec.png?v=1775747335",
+        shortPrice: "30 دج",
+        prices: ["30 دج"]
+      },
+      {
+        catLabel: "اكل تقليدي",
+        name: "معكرة",
+        desc: "معكرة سخونة وبنينة، تليق للفطور ولا مع كاس أتاي.",
+        img: "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=600&q=80",
+        shortPrice: "50 دج",
+        prices: ["50 دج"]
+      },
+      {
+        catLabel: "اكل حار",
+        name: "محاجب",
+        desc: "محاجب سخونة، رقيقة ومعمّرة بالشكشوكة الحارة تاع الصح — تكون لعشية برك مشي صباح.",
+        img: "https://bakinghermann.com/wp-content/uploads/2024/08/Mhajeb-11-scaled.jpg",
+        shortPrice: "من 70 دج",
+        prices: ["عادية: 70 دج", "كبيرة: 120 دج", "لعشية برك مشي صباح"]
+      },
+      {
+        catLabel: "مكسرات",
+        name: "مكسرات",
+        desc: "مكسرات منوعة ومحمصة في ركن بلقاسم للتسلية مع الأتاي والقهوة.",
+        img: "https://cdn.shopify.com/s/files/1/0273/7386/3010/files/bowl-of-candied-nuts.jpg?v=1780881905",
+        shortPrice: "حسب الطلب",
+        prices: ["حسب الطلب"]
+      }
+    ];
+
+    let currentCategory = 'all';
+    let selectedItemName = '';
+    const allItems = [
+      ...fastfoodItems.map(i => ({ ...i, corner: "ركن مصطفى" })),
+      ...belkacemItems.map(i => ({ ...i, corner: "ركن بلقاسم" }))
+    ];
+
+    function normalizeArabicTitle(str) {
+      return (str || '')
+        .toLowerCase()
+        .replace(/[أإآا]/g, 'ا')
+        .replace(/ى/g, 'ي')
+        .replace(/ة/g, 'ه')
+        .replace(/ؤ/g, 'و')
+        .replace(/ئ/g, 'ي')
+        .replace(/[\u064B-\u065F]/g, '')
+        .replace(/[^\p{L}\p{N}\s]/gu, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    function levenshtein(a, b) {
+      const m = a.length;
+      const n = b.length;
+      if (!m) return n;
+      if (!n) return m;
+      const dp = Array.from({ length: m + 1 }, (_, i) => [i]);
+      for (let j = 1; j <= n; j++) dp[0][j] = j;
+      for (let i = 1; i <= m; i++) {
+        for (let j = 1; j <= n; j++) {
+          const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+          dp[i][j] = Math.min(dp[i - 1][j] + 1, dp[i][j - 1] + 1, dp[i - 1][j - 1] + cost);
+        }
+      }
+      return dp[m][n];
+    }
+
+    function titleMatchScore(itemName, rawQuery) {
+      const titleNorm = normalizeArabicTitle(itemName);
+      const qNorm = normalizeArabicTitle(rawQuery);
+      if (!qNorm) return 100;
+
+      if (titleNorm === qNorm) return 1000;
+      if (titleNorm.startsWith(qNorm)) return 900;
+      const words = titleNorm.split(' ');
+      if (words.some(w => w.startsWith(qNorm))) return 800;
+      if (titleNorm.includes(qNorm)) return 700;
+
+      let bestDist = levenshtein(titleNorm, qNorm);
+      for (const w of words) {
+        const d = levenshtein(w, qNorm);
+        if (d < bestDist) bestDist = d;
+      }
+      const maxAllowed = qNorm.length <= 3 ? 1 : Math.floor(qNorm.length * 0.45);
+      return bestDist <= maxAllowed ? 500 - bestDist * 60 : -1;
+    }
+
+    function getTitleMatches(rawQuery) {
+      const qNorm = normalizeArabicTitle(rawQuery);
+      if (!qNorm) return { exactOrSub: allItems, fuzzy: [], bestSuggestion: null };
+
+      const scored = allItems
+        .map(item => ({ item, score: titleMatchScore(item.name, rawQuery) }))
+        .filter(x => x.score >= 0)
+        .sort((a, b) => b.score - a.score);
+
+      const exactOrSub = scored.filter(x => x.score >= 700).map(x => x.item);
+      const fuzzy = scored.filter(x => x.score < 700).map(x => x.item);
+      const bestSuggestion = scored.length ? scored[0].item.name : null;
+      return { exactOrSub, fuzzy, bestSuggestion };
+    }
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, idx) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => entry.target.classList.add('visible'), idx * 30);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.05 });
+
+    function renderCard(item) {
+      return `
+        <article class="card" onclick="openModal('${encodeURIComponent(item.name)}')">
+          <div class="card-img-wrap">
+            <img src="${item.img}" alt="${item.name}" loading="lazy">
+            <span class="cat-tag">${item.catLabel}</span>
+          </div>
+          <div class="card-body">
+            <h4>${item.name}</h4>
+            <div class="price-box">
+              <span class="price-chip main">${item.shortPrice}</span>
+              <span class="details-hint">اضغط للتفاصيل</span>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderDropdown(rawQuery) {
+      const dd = document.getElementById('searchDropdown');
+      const q = rawQuery.trim();
+      if (!q) {
+        dd.classList.remove('open');
+        dd.innerHTML = '';
+        return;
+      }
+
+      const { exactOrSub, fuzzy, bestSuggestion } = getTitleMatches(q);
+      const list = exactOrSub.length ? exactOrSub : fuzzy;
+
+      if (list.length) {
+        const isCorrected = exactOrSub.length === 0 && bestSuggestion;
+        const headerHtml = isCorrected
+          ? `<span>تصحيح واقتراحات بالعنوان</span><button type="button" class="typo-chip" onclick="applySuggestion('${encodeURIComponent(bestSuggestion)}')">هل تقصد: ${bestSuggestion}؟</button>`
+          : `<span>نتائج البحث السريع (${list.length})</span><span>بحث بالعنوان</span>`;
+
+        const itemsHtml = list.slice(0, 7).map(item => `
+          <div class="dropdown-item" onclick="selectFromDropdown('${encodeURIComponent(item.name)}')">
+            <img src="${item.img}" alt="${item.name}">
+            <div class="dropdown-meta">
+              <div class="dropdown-title">${item.name}</div>
+              <div class="dropdown-sub">${item.corner} • ${item.catLabel}</div>
+            </div>
+            <span class="dropdown-price">${item.shortPrice}</span>
+          </div>
+        `).join('');
+
+        dd.innerHTML = `<div class="dropdown-header">${headerHtml}</div>${itemsHtml}`;
+      } else {
+        const quickSuggestions = ["أتاي منعنع", "كران (كرانتيكا)", "بيض", "قهوة", "معكرة", "محاجب"];
+        dd.innerHTML = `
+          <div class="dropdown-header"><span>ماكانش عنوان مطابق — جرب اقتراح:</span></div>
+          <div class="suggestions-row">
+            ${quickSuggestions.map(s => `<button type="button" class="suggestion-pill" onclick="applySuggestion('${encodeURIComponent(s)}')">${s}</button>`).join('')}
+          </div>
+        `;
+      }
+
+      dd.classList.add('open');
+    }
+
+    function applySuggestion(encodedName) {
+      const name = decodeURIComponent(encodedName);
+      const input = document.getElementById('searchInput');
+      input.value = name;
+      document.getElementById('searchClear').classList.add('visible');
+      renderMenus();
+      renderDropdown(name);
+    }
+
+    function selectFromDropdown(encodedName) {
+      const name = decodeURIComponent(encodedName);
+      document.getElementById('searchDropdown').classList.remove('open');
+      openModal(encodedName);
+    }
+
+    function clearSearch() {
+      const input = document.getElementById('searchInput');
+      input.value = '';
+      document.getElementById('searchClear').classList.remove('visible');
+      document.getElementById('searchDropdown').classList.remove('open');
+      renderMenus();
+    }
+
+    function handleSearchInput() {
+      const val = document.getElementById('searchInput').value;
+      document.getElementById('searchClear').classList.toggle('visible', val.trim().length > 0);
+      renderMenus();
+      renderDropdown(val);
+    }
+
+    function handleSearchFocus() {
+      const val = document.getElementById('searchInput').value;
+      if (val.trim().length > 0) renderDropdown(val);
+    }
+
+    function renderMenus() {
+      const query = document.getElementById('searchInput').value.trim();
+      const { exactOrSub, fuzzy } = getTitleMatches(query);
+      const matchedNames = new Set((exactOrSub.length ? exactOrSub : fuzzy).map(i => i.name));
+
+      const ffFiltered = fastfoodItems.filter(item => {
+        const matchCat = currentCategory === 'all' || item.category === currentCategory;
+        const matchTitle = !query || matchedNames.has(item.name);
+        return matchCat && matchTitle;
+      });
+
+      const belkacemFiltered = belkacemItems.filter(item => {
+        return !query || matchedNames.has(item.name);
+      });
+
+      const ffGrid = document.getElementById('fastfoodGrid');
+      ffGrid.innerHTML = ffFiltered.length
+        ? ffFiltered.map(renderCard).join('')
+        : `<div class="empty-msg">ما لقيناش عنوان مطابق لـ "${query}" في ركن مصطفى.</div>`;
+
+      const bGrid = document.getElementById('belkacemGrid');
+      bGrid.innerHTML = belkacemFiltered.length
+        ? belkacemFiltered.map(renderCard).join('')
+        : `<div class="empty-msg">ما لقيناش عنوان مطابق لـ "${query}" في ركن بلقاسم.</div>`;
+
+      document.querySelectorAll('.card').forEach(card => observer.observe(card));
+    }
+
+    function filterItems(cat, btn) {
+      currentCategory = cat;
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderMenus();
+    }
+
+    function openModal(encodedName) {
+      const name = decodeURIComponent(encodedName);
+      const item = allItems.find(i => i.name === name);
+      if (!item) return;
+
+      selectedItemName = item.name;
+      document.getElementById('modalImg').src = item.img;
+      document.getElementById('modalImg').alt = item.name;
+      document.getElementById('modalCat').textContent = item.catLabel;
+      document.getElementById('modalTitle').textContent = item.name;
+      document.getElementById('modalDesc').textContent = item.desc;
+      document.getElementById('modalPrices').innerHTML = item.prices.map((p, i) => `
+        <span class="price-chip ${i === 0 ? 'main' : ''}" style="font-size:0.86rem;padding:5px 11px;">${p}</span>
+      `).join('');
+
+      document.getElementById('dishModal').classList.add('active');
+    }
+
+    function orderNow() {
+      alert(`تم اختيار: ${selectedItemName} — تفضل عند الكيس (الطلب مباشرة من المحل).`);
+    }
+
+    function openCornersModal() {
+      document.getElementById('cornersModal').classList.add('active');
+    }
+
+    function closeModal(id = 'dishModal') {
+      document.getElementById(id).classList.remove('active');
+    }
+
+    function closeModalOnBackdrop(e, id = 'dishModal') {
+      if (e.target.id === id) closeModal(id);
+    }
+
+    document.addEventListener('click', (e) => {
+      const wrapper = document.getElementById('searchWrapper');
+      if (wrapper && !wrapper.contains(e.target)) {
+        document.getElementById('searchDropdown').classList.remove('open');
+      }
+    });
+
+    window.addEventListener('scroll', () => {
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? (window.scrollY / docHeight) * 100 : 0;
+      document.getElementById('scrollProgress').style.width = pct + '%';
+    });
+
+    renderMenus();
+  </script>
 </body>
 </html>
